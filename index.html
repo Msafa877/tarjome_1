@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-ui="fa">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="مترجم آنلاین رایگان برای ترجمه انگلیسی، فارسی، عربی، ترکی، فرانسوی و بیش از ۵۰ زبان دیگر به یکدیگر.">
+  <title>مترجمان | ترجمه آنلاین رایگان</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/>
+            <path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title" data-i18n="appName">مترجمان</span>
+          <span class="brand-sub" data-i18n="appTagline">ترجمه آزاد میان زبان‌ها</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="btnHistory" type="button" title="تاریخچه" aria-label="تاریخچه">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/>
+          </svg>
+          <span class="badge-count" id="historyCount" hidden>0</span>
+        </button>
+        <button class="icon-btn" id="btnSettings" type="button" title="تنظیمات" aria-label="تنظیمات">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+        <button class="icon-btn theme-btn" id="btnTheme" type="button" title="تغییر پوسته" aria-label="تغییر پوسته">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/>
+          </svg>
+        </button>
+        <button class="lang-toggle" id="btnUiLang" type="button" title="زبان رابط">EN</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1 data-i18n="heroTitle">هر زبانی، به هر زبانِ دیگر</h1>
+        <p data-i18n="heroSubtitle">انگلیسی، فارسی، عربی، ترکی، فرانسوی و بیش از ۵۰ زبان — آنی، رایگان و بدون نیاز به ثبت‌نام.</p>
+      </section>
+
+      <section class="translator-card" aria-label="مترجم">
+        <div class="lang-bar">
+          <div class="select-wrap">
+            <label for="sourceLang" class="sr-only" data-i18n="sourceLabel">زبان مبدأ</label>
+            <select id="sourceLang" class="lang-select"></select>
+          </div>
+
+          <button class="swap-btn" id="btnSwap" type="button" title="جابجایی زبان‌ها (Ctrl+Shift+S)" aria-label="جابجایی زبان‌ها">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 16V4m0 0L3 8m4-4 4 4"/><path d="M17 8v12m0 0 4-4m-4 4-4-4"/>
+            </svg>
+          </button>
+
+          <div class="select-wrap">
+            <label for="targetLang" class="sr-only" data-i18n="targetLabel">زبان مقصد</label>
+            <select id="targetLang" class="lang-select"></select>
+          </div>
+        </div>
+
+        <div class="quick-langs" id="quickLangs" aria-label="زبان‌های پرکاربرد"></div>
+
+        <div class="panels">
+          <div class="panel panel-input">
+            <div class="panel-head">
+              <span class="panel-label" data-i18n="inputLabel">متن خود را بنویسید</span>
+              <span class="detect-pill" id="detectPill" hidden></span>
+            </div>
+            <textarea id="inputText" class="text-area" rows="7" maxlength="5000" spellcheck="false" placeholder="متنی را برای ترجمه وارد کنید…" data-i18n-placeholder="inputPlaceholder"></textarea>
+            <div class="panel-foot">
+              <div class="foot-left">
+                <button class="tool-btn" id="btnPaste" type="button" title="چسباندن">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+                  <span data-i18n="paste">چسباندن</span>
+                </button>
+                <button class="tool-btn" id="btnClear" type="button" title="پاک کردن">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
+                  <span data-i18n="clear">پاک کردن</span>
+                </button>
+                <button class="tool-btn icon-only" id="btnSpeakInput" type="button" title="خواندن متن مبدأ">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                </button>
+              </div>
+              <span class="char-count" id="charCount">0 / 5000</span>
+            </div>
+          </div>
+
+          <div class="panel panel-output">
+            <div class="panel-head">
+              <span class="panel-label" data-i18n="outputLabel">ترجمه</span>
+              <span class="provider-pill" id="providerPill" hidden></span>
+            </div>
+            <div class="output-body">
+              <div id="outputText" class="output-text" aria-live="polite"></div>
+              <div class="loading-state" id="loadingState" hidden>
+                <span class="spinner"></span>
+                <span data-i18n="translating">در حال ترجمه…</span>
+              </div>
+              <div class="empty-state" id="emptyState">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+                <p data-i18n="emptyOutput">ترجمه اینجا نمایش داده می‌شود</p>
+              </div>
+              <div class="error-state" id="errorState" hidden>
+                <p id="errorMsg"></p>
+                <button class="retry-btn" id="btnRetry" type="button" data-i18n="retry">تلاش دوباره</button>
+              </div>
+            </div>
+            <div class="panel-foot">
+              <div class="foot-left">
+                <button class="tool-btn" id="btnCopy" type="button" title="کپی (Ctrl+Shift+C)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span data-i18n="copy">کپی</span>
+                </button>
+                <button class="tool-btn icon-only" id="btnSpeakOutput" type="button" title="خواندن ترجمه">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                </button>
+                <button class="tool-btn icon-only" id="btnFavorite" type="button" title="ذخیره در علاقه‌مندی‌ها">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </button>
+                <button class="tool-btn icon-only" id="btnShare" type="button" title="اشتراک‌گذاری">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></svg>
+                </button>
+              </div>
+              <label class="auto-toggle" title="ترجمه خودکار هنگام تایپ">
+                <input type="checkbox" id="autoTranslate" checked>
+                <span class="switch"></span>
+                <span data-i18n="autoTranslate">ترجمه خودکار</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-bar">
+          <button class="primary-btn" id="btnTranslate" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+            <span data-i18n="translateBtn">ترجمه کن</span>
+            <kbd>Ctrl+Enter</kbd>
+          </button>
+          <span class="status-hint" id="statusHint"></span>
+        </div>
+      </section>
+
+      <section class="info-strip">
+        <div class="info-item">
+          <span class="info-icon">✦</span>
+          <span data-i18n="feature1">تشخیص خودکار زبان مبدأ</span>
+        </div>
+        <div class="info-item">
+          <span class="info-icon">✦</span>
+          <span data-i18n="feature2">پشتیبانی از راست‌به‌چپ و چپ‌به‌راست</span>
+        </div>
+        <div class="info-item">
+          <span class="info-icon">✦</span>
+          <span data-i18n="feature3">تلفظ صوتی، تاریخچه و علاقه‌مندی</span>
+        </div>
+        <div class="info-item">
+          <span class="info-icon">✦</span>
+          <span data-i18n="feature4">بدون کلید API و رایگان</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span data-i18n="footerText">ساخته‌شده با ترجمه‌گرهای آزاد اینترنتی · بدون نیاز به ثبت‌نام</span>
+      <span class="footer-shortcuts" data-i18n="shortcuts">میان‌برها: Ctrl+Enter ترجمه · Ctrl+Shift+S جابجایی · Ctrl+Shift+C کپی</span>
+    </footer>
+  </div>
+
+  <!-- History / Favorites drawer -->
+  <div class="overlay" id="drawerOverlay" hidden></div>
+  <aside class="drawer" id="drawer" aria-label="تاریخچه و علاقه‌مندی‌ها" hidden>
+    <div class="drawer-head">
+      <div class="tabs">
+        <button class="tab active" data-tab="history" type="button" data-i18n="historyTab">تاریخچه</button>
+        <button class="tab" data-tab="favorites" type="button" data-i18n="favoritesTab">ذخیره‌شده‌ها</button>
+      </div>
+      <button class="icon-btn" id="btnCloseDrawer" type="button" aria-label="بستن">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="drawer-tools">
+      <input type="search" id="historySearch" class="search-input" data-i18n-placeholder="searchPlaceholder" placeholder="جستجو در موارد…">
+      <button class="text-danger-btn" id="btnClearList" type="button" data-i18n="clearAll">پاک کردن همه</button>
+    </div>
+    <div class="drawer-list" id="drawerList"></div>
+  </aside>
+
+  <!-- Settings modal -->
+  <div class="overlay" id="modalOverlay" hidden></div>
+  <div class="modal" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
+    <div class="modal-head">
+      <h2 id="settingsTitle" data-i18n="settingsTitle">تنظیمات</h2>
+      <button class="icon-btn" id="btnCloseModal" type="button" aria-label="بستن">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-desc" data-i18n="settingsDesc">به‌طور پیش‌فرض ترجمه از سرویس‌های رایگان عمومی انجام می‌شود. در صورت تمایل می‌توانید یک سرور LibreTranslatePersonal خود را معرفی کنید.</p>
+      <label class="field-label" for="libreUrl" data-i18n="libreUrl">نشانی سرور LibreTranslate (اختیاری)</label>
+      <input id="libreUrl" class="field-input" type="url" placeholder="https://translate.example.com">
+      <label class="field-label" for="libreKey" data-i18n="libreKey">کلید API (اختیاری)</label>
+      <input id="libreKey" class="field-input" type="password" placeholder="••••••••">
+      <label class="radio-row">
+        <input type="radio" name="providerMode" value="auto" checked>
+        <span data-i18n="providerAuto">خودکار (پیشنهادی: چند سرویس پشتیبان)</span>
+      </label>
+      <label class="radio-row">
+        <input type="radio" name="providerMode" value="libre">
+        <span data-i18n="providerLibre">فقط سرور LibreTranslate من</span>
+      </label>
+    </div>
+    <div class="modal-foot">
+      <button class="ghost-btn" id="btnResetSettings" type="button" data-i18n="reset">بازنشانی</button>
+      <button class="primary-btn small" id="btnSaveSettings" type="button" data-i18n="save">ذخیره</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
